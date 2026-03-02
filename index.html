@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gülan Grup - Dijital İçerik Stratejisi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        gulan: {
+                            red: '#E31E24',
+                            dark: '#1a1a1a',
+                            gray: '#2d2d2d'
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1s ease-in',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #E31E24 0%, #ff6b6b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(227, 30, 36, 0.2);
+        }
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .platform-icon {
+            transition: all 0.3s ease;
+        }
+        .platform-icon:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        .timeline-line {
+            background: linear-gradient(to bottom, #E31E24, transparent);
+        }
+        ::selection {
+            background: transparent;
+        }
+        ::-moz-selection {
+            background: transparent;
+        }
+        
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 9999;
+            overflow-y: auto;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+        .modal-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .modal-close {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(227, 30, 36, 0.8);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 10000;
+            transition: all 0.3s ease;
+        }
+        .modal-close:hover {
+            background: rgba(227, 30, 36, 1);
+            transform: rotate(90deg);
+        }
+        
+        /* Secret Click Area */
+        .secret-click {
+            cursor: default;
+            transition: all 0.3s ease;
+        }
+        .secret-click:hover {
+            color: #E31E24;
+        }
+        
+        .platform-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .platform-youtube { background: rgba(255, 0, 0, 0.2); color: #ff4444; }
+        .platform-linkedin { background: rgba(0, 119, 181, 0.2); color: #0077b5; }
+        .platform-instagram { background: rgba(225, 48, 108, 0.2); color: #e1306c; }
+        .platform-twitter { background: rgba(29, 161, 242, 0.2); color: #1da1f2; }
+        .platform-web { background: rgba(128, 0, 128, 0.2); color: #a855f7; }
+        
+        .content-card {
+            border-left: 3px solid;
+        }
+        .content-card.youtube { border-left-color: #ff4444; }
+        .content-card.linkedin { border-left-color: #0077b5; }
+        .content-card.instagram { border-left-color: #e1306c; }
+        .content-card.twitter { border-left-color: #1da1f2; }
+        .content-card.web { border-left-color: #a855f7; }
+        
+        .timestamp-badge {
+            background: rgba(227, 30, 36, 0.2);
+            color: #E31E24;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-gulan-red rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse-slow"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse-slow" style="animation-delay: 1s;"></div>
+        </div>
+
+        <div class="container mx-auto px-6 z-10 text-center">
+            <div class="animate-fade-in">
+                <div class="inline-block mb-6 px-4 py-2 rounded-full glass-card text-gulan-red font-semibold text-sm tracking-wide">
+                    STRATEJİK DÖNÜŞÜM HARİTASI
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                    Değerli İçeriği <br>
+                    <span class="gradient-text">Doğru Kitleye</span> Ulaştırmak
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto font-light">
+                    Ulusal medya görünürlüğünüzü, dijital dünyada kalıcı ve ölçülebilir etkiye dönüştürmek için bütüncül yaklaşım
+                </p>
+                <div class="flex flex-col md:flex-row gap-4 justify-center items-center mt-12">
+                    <div class="glass-card px-8 py-4 rounded-2xl hover-lift cursor-pointer">
+                        <i class="fas fa-bullseye text-gulan-red text-3xl mb-2"></i>
+                        <h3 class="font-semibold text-lg">Hedefli Erişim</h3>
+                    </div>
+                    <div class="glass-card px-8 py-4 rounded-2xl hover-lift cursor-pointer">
+                        <i class="fas fa-chart-line text-gulan-red text-3xl mb-2"></i>
+                        <h3 class="font-semibold text-lg">Sürdürülebilir Büyüme</h3>
+                    </div>
+                    <div class="glass-card px-8 py-4 rounded-2xl hover-lift cursor-pointer">
+                        <i class="fas fa-users text-gulan-red text-3xl mb-2"></i>
+                        <h3 class="font-semibold text-lg">Nitelikli Etkileşim</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-2xl text-gray-400"></i>
+        </div>
+    </section>
+
+    <!-- Problem Statement -->
+    <section class="py-24 bg-gulan-dark relative">
+        <div class="container mx-auto px-6">
+            <div class="scroll-reveal">
+                <h2 class="text-4xl font-bold mb-12 text-center">
+                    Mevcut Durum <span class="text-gulan-red">Analizi</span>
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                    <div class="glass-card p-8 rounded-2xl border-l-4 border-gulan-red">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-gulan-red/20 p-3 rounded-lg">
+                                <i class="fas fa-video text-gulan-red text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Değerli İçerik</h3>
+                                <p class="text-gray-300">Ulusal kanal kalitesinde, sektörel otoriteyi yansıtan profesyonel röportajlar</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-8 rounded-2xl border-l-4 border-yellow-500">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-yellow-500/20 p-3 rounded-lg">
+                                <i class="fas fa-exclamation-triangle text-yellow-500 text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Sınırlı Erişim</h3>
+                                <p class="text-gray-300">Tek platform, tek format, sınırlı etkileşim ve izlenebilirlik</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-8 rounded-2xl border-l-4 border-blue-500 md:col-span-2">
+                        <div class="flex items-start gap-4">
+                            <div class="bg-blue-500/20 p-3 rounded-lg">
+                                <i class="fas fa-lightbulb text-blue-500 text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Fırsat</h3>
+                                <p class="text-gray-300">Aynı içeriği çoklu platformlarda, farklı formatlarda ve hedef kitlelere özel işleyerek çok daha geniş kitlelere ulaşmak, marka algısını güçlendirmek ve nitelikli iletişim talepleri oluşturmak</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Comparison Section -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-gulan-dark to-black opacity-50"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="scroll-reveal text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">
+                    Aynı İçerik, <span class="gradient-text">Farklı Deneyim</span>
+                </h2>
+                <p class="text-gray-300 text-lg max-w-2xl mx-auto">
+                    Profesyonel prodüksiyonun gücü ile dijital dağıtım stratejisinin buluşma noktası
+                </p>
+            </div>
+
+            <div class="max-w-6xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    
+                    <!-- Left: Professional TV Content -->
+                    <div class="scroll-reveal glass-card p-6 rounded-2xl border-t-4 border-gulan-red hover-lift">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="bg-gulan-red/20 p-2 rounded-lg">
+                                <i class="fas fa-broadcast-tower text-gulan-red"></i>
+                            </div>
+                            <span class="font-semibold text-gulan-red">Profesyonel Prodüksiyon</span>
+                        </div>
+                        
+                        <a href="https://www.youtube.com/watch?v=Bs7R8go6rtU" target="_blank" class="block group">
+                            <div class="aspect-video rounded-xl overflow-hidden mb-4 shadow-2xl relative">
+                                <img 
+                                    src="https://img.youtube.com/vi/Bs7R8go6rtU/2.jpg" 
+                                    alt="NTV Bakış - Tam Röportaj"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                    onerror="this.src='https://img.youtube.com/vi/Bs7R8go6rtU/hqdefault.jpg'"
+                                >
+                                <div class="absolute inset-0 bg-black/40 flex items-center justify-center group-hover:bg-black/50 transition-all">
+                                    <div class="w-16 h-16 bg-gulan-red rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                                        <i class="fas fa-play text-white text-2xl ml-1"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                        
+                        <h4 class="font-bold text-lg mb-2">Ulusal Kanal Standartları</h4>
+                        <ul class="space-y-2 text-gray-300 text-sm">
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-500 mt-0.5"></i>
+                                <span>Profesyonel ses ve görüntü kalitesi</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-500 mt-0.5"></i>
+                                <span>Doğru bağlam ve sunum akışı</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-500 mt-0.5"></i>
+                                <span>Güçlü marka görünürlüğü</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-500 mt-0.5"></i>
+                                <span>Hedef kitlede güven ve otorite algısı</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Right: Current Company Upload -->
+                    <div class="scroll-reveal glass-card p-6 rounded-2xl border-t-4 border-yellow-500 hover-lift">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="bg-yellow-500/20 p-2 rounded-lg">
+                                <i class="fas fa-upload text-yellow-500"></i>
+                            </div>
+                            <span class="font-semibold text-yellow-500">Mevcut Firma Paylaşımı</span>
+                        </div>
+                        
+                        <a href="https://www.youtube.com/watch?v=-ZK_M7IYhYY" target="_blank" class="block group">
+                            <div class="aspect-video rounded-xl overflow-hidden mb-4 shadow-2xl relative">
+                                <img 
+                                    src="https://img.youtube.com/vi/-ZK_M7IYhYY/2.jpg" 
+                                    alt="Gülan Grup - Mevcut Paylaşım"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                    onerror="this.src='https://img.youtube.com/vi/-ZK_M7IYhYY/hqdefault.jpg'"
+                                >
+                                <div class="absolute inset-0 bg-black/40 flex items-center justify-center group-hover:bg-black/50 transition-all">
+                                    <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                                        <i class="fas fa-play text-white text-2xl ml-1"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                        
+                        <h4 class="font-bold text-lg mb-2">Geliştirilmeye Açık Alanlar</h4>
+                        <ul class="space-y-2 text-gray-300 text-sm">
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-circle-exclamation text-yellow-500 mt-0.5"></i>
+                                <span>Teknik senkronizasyon iyileştirme ihtiyacı</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-circle-exclamation text-yellow-500 mt-0.5"></i>
+                                <span>Bağlam ve çerçeveleme eksikliği</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-circle-exclamation text-yellow-500 mt-0.5"></i>
+                                <span>Çapraz platform dağıtım fırsatı</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-circle-exclamation text-yellow-500 mt-0.5"></i>
+                                <span>Etkileşim ve yönlendirme kurgusu</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="scroll-reveal glass-card p-8 rounded-2xl border border-gulan-red/30 text-center max-w-4xl mx-auto">
+                    <div class="flex items-center justify-center gap-3 mb-4">
+                        <i class="fas fa-lightbulb text-gulan-red text-2xl"></i>
+                        <h3 class="text-2xl font-bold">Temel Çıkarım</h3>
+                    </div>
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        Elimizde <strong class="text-white">değerli ve profesyonel bir içerik</strong> var. 
+                        Ancak bu içeriğin dijital dünyadaki sunumu, teknik detaylar ve dağıtım stratejisi 
+                        ile çok daha <strong class="text-white">geniş kitlelere</strong> ve <strong class="text-white">doğru bağlamda</strong> ulaşabilir. 
+                        <br><br>
+                        <span class="text-gulan-red font-semibold">Aynı içerik, doğru strateji ile çok daha güçlü bir marka deneyimine dönüşebilir.</span>
+                    </p>
+                </div>
+
+                <div class="flex justify-center mt-12">
+                    <div class="glass-card px-8 py-4 rounded-full flex items-center gap-3">
+                        <span class="text-gray-300">Mevcut Durum</span>
+                        <i class="fas fa-arrow-right text-gulan-red animate-pulse"></i>
+                        <span class="text-white font-semibold">Stratejik Dönüşüm</span>
+                        <i class="fas fa-arrow-right text-gulan-red animate-pulse"></i>
+                        <span class="text-gray-300">Beklenen Etki</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategy Map -->
+    <section class="py-24 relative">
+        <div class="container mx-auto px-6">
+            <div class="scroll-reveal text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">
+                    İçerik <span class="gradient-text">Çoğaltma</span> Stratejisi
+                </h2>
+                <p class="text-gray-300 text-lg max-w-2xl mx-auto">
+                    Tek bir röportajdan, platformlara özel uyarlanmış çoklu içerik üretimi
+                </p>
+            </div>
+
+            <div class="max-w-6xl mx-auto">
+                <div class="scroll-reveal text-center mb-12">
+                    <div class="inline-block glass-card px-8 py-6 rounded-2xl border-2 border-gulan-red">
+                        <i class="fas fa-tv text-4xl text-gulan-red mb-3"></i>
+                        <h3 class="text-2xl font-bold">Ulusal TV Röportajı</h3>
+                        <p class="text-gray-400 mt-2">Ana İçerik Kaynağı</p>
+                    </div>
+                </div>
+
+                <div class="flex justify-center mb-12">
+                    <i class="fas fa-arrow-down text-3xl text-gulan-red animate-bounce"></i>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 mb-12">
+                    <div class="scroll-reveal glass-card p-6 rounded-xl hover-lift">
+                        <div class="bg-gradient-to-br from-gulan-red to-red-600 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-chart-bar text-white text-xl"></i>
+                        </div>
+                        <h4 class="font-bold text-lg mb-2">Pazar Verileri</h4>
+                        <p class="text-gray-400 text-sm">Satış rekorları, ikinci el pazar büyüklüğü</p>
+                    </div>
+
+                    <div class="scroll-reveal glass-card p-6 rounded-xl hover-lift" style="transition-delay: 100ms;">
+                        <div class="bg-gradient-to-br from-blue-600 to-blue-800 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-globe text-white text-xl"></i>
+                        </div>
+                        <h4 class="font-bold text-lg mb-2">Rekabet Analizi</h4>
+                        <p class="text-gray-400 text-sm">Çinli markalar, ihracat potansiyeli</p>
+                    </div>
+
+                    <div class="scroll-reveal glass-card p-6 rounded-xl hover-lift" style="transition-delay: 200ms;">
+                        <div class="bg-gradient-to-br from-green-600 to-green-800 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-lightbulb text-white text-xl"></i>
+                        </div>
+                        <h4 class="font-bold text-lg mb-2">Gelecek Öngörüleri</h4>
+                        <p class="text-gray-400 text-sm">2026 beklentileri, finansman trendleri</p>
+                    </div>
+                </div>
+
+                <div class="flex justify-center mb-12">
+                    <i class="fas fa-arrow-down text-3xl text-gulan-red animate-bounce"></i>
+                </div>
+
+                <div class="scroll-reveal">
+                    <h3 class="text-2xl font-bold text-center mb-8">Platform Bazlı Dağıtım</h3>
+                    <div class="grid md:grid-cols-5 gap-4">
+                        <div class="glass-card p-6 rounded-xl text-center hover-lift group">
+                            <i class="fab fa-youtube text-4xl text-red-600 mb-3 platform-icon"></i>
+                            <h4 class="font-semibold mb-1">YouTube</h4>
+                            <p class="text-xs text-gray-400">Tam röportaj + Özet videolar</p>
+                        </div>
+
+                        <div class="glass-card p-6 rounded-xl text-center hover-lift group">
+                            <i class="fab fa-linkedin text-4xl text-blue-600 mb-3 platform-icon"></i>
+                            <h4 class="font-semibold mb-1">LinkedIn</h4>
+                            <p class="text-xs text-gray-400">Kurumsal analizler</p>
+                        </div>
+
+                        <div class="glass-card p-6 rounded-xl text-center hover-lift group">
+                            <i class="fab fa-instagram text-4xl text-pink-600 mb-3 platform-icon"></i>
+                            <h4 class="font-semibold mb-1">Instagram</h4>
+                            <p class="text-xs text-gray-400">Reels + Carousel</p>
+                        </div>
+
+                        <div class="glass-card p-6 rounded-xl text-center hover-lift group">
+                            <i class="fab fa-twitter text-4xl text-blue-400 mb-3 platform-icon"></i>
+                            <h4 class="font-semibold mb-1">X (Twitter)</h4>
+                            <p class="text-xs text-gray-400">Thread + Anlık yorum</p>
+                        </div>
+
+                        <div class="glass-card p-6 rounded-xl text-center hover-lift group">
+                            <i class="fas fa-globe text-4xl text-purple-600 mb-3 platform-icon"></i>
+                            <h4 class="font-semibold mb-1">Web Sitesi</h4>
+                            <p class="text-xs text-gray-400">SEO odaklı blog</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Strategy -->
+    <section class="py-24 bg-gulan-dark">
+        <div class="container mx-auto px-6">
+            <div class="scroll-reveal text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">
+                    Platform <span class="text-gulan-red">Stratejileri</span>
+                </h2>
+            </div>
+
+            <div class="max-w-5xl mx-auto space-y-6">
+                <div class="scroll-reveal glass-card p-8 rounded-2xl hover-lift">
+                    <div class="flex items-start gap-6">
+                        <div class="bg-red-600/20 p-4 rounded-xl">
+                            <i class="fab fa-youtube text-3xl text-red-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold mb-3">YouTube - Ana Depo</h3>
+                            <ul class="space-y-2 text-gray-300">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-gulan-red mt-1"></i>
+                                    <span>Tam röportaj + "Öne Çıkanlar" derlemesi</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-gulan-red mt-1"></i>
+                                    <span>Profesyonel thumbnail + SEO uyumlu başlık</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-gulan-red mt-1"></i>
+                                    <span>Zaman damgaları ile kolay navigasyon</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-gulan-red mt-1"></i>
+                                    <span>İletişim bilgileri ve CTA (Call-to-Action)</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scroll-reveal glass-card p-8 rounded-2xl hover-lift">
+                    <div class="flex items-start gap-6">
+                        <div class="bg-blue-600/20 p-4 rounded-xl">
+                            <i class="fab fa-linkedin text-3xl text-blue-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold mb-3">LinkedIn - Kurumsal Otorite</h3>
+                            <ul class="space-y-2 text-gray-300">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-gulan-red mt-1"></i>
+                                    <span>Alp Gülan imzalı analiz metni</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-gulan-red mt-1"></i>
+                                    <span>90 saniyelik dikey video formatı</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-gulan-red mt-1"></i>
+                                    <span>Kurumsal karar vericilere hedefleme</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-gulan-red mt-1"></i>
+                                    <span>Sektörel tartışma başlatma</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scroll-reveal glass-card p-8 rounded-2xl hover-lift">
+                    <div class="flex items-start gap-6">
+                        <div class="bg-pink-600/20 p-4 rounded-xl">
+                            <i class="fab fa-instagram text-3xl text-pink-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold mb-3">Instagram - Bireysel Tüketici</h3>
+                            <ul class="space-y-2 text-gray-300">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-gulan-red mt-1"></i>
+                                    <span>45-60 saniyelik Reels (alt yazılı)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-gulan-red mt-1"></i>
+                                    <span>"Biliyor muydunuz?" serisi</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-gulan-red mt-1"></i>
+                                    <span>Story anketleri ile etkileşim</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-gulan-red mt-1"></i>
+                                    <span>Carousel formatında ipuçları</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scroll-reveal glass-card p-8 rounded-2xl hover-lift">
+                    <div class="flex items-start gap-6">
+                        <div class="bg-blue-400/20 p-4 rounded-xl">
+                            <i class="fab fa-twitter text-3xl text-blue-400"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold mb-3">X (Twitter) - Medya & Kamuoyu</h3>
+                            <ul class="space-y-2 text-gray-300">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-gulan-red mt-1"></i>
+                                    <span>Thread (zincir) formatında özet</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-gulan-red mt-1"></i>
+                                    <span>Veri görselleri ile destekleme</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-gulan-red mt-1"></i>
+                                    <span>Medya mensuplarına etiketleme</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-gulan-red mt-1"></i>
+                                    <span>Anlık yorum ve güncel gelişmeler</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="py-24 relative">
+        <div class="container mx-auto px-6">
+            <div class="scroll-reveal text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">
+                    Uygulama <span class="gradient-text">Zaman Çizelgesi</span>
+                </h2>
+            </div>
+
+            <div class="max-w-4xl mx-auto relative">
+                <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 timeline-line"></div>
+
+                <div class="scroll-reveal flex items-center justify-between mb-12">
+                    <div class="w-5/12 text-right">
+                        <div class="glass-card p-6 rounded-xl inline-block">
+                            <h4 class="font-bold text-lg mb-2">İlk 24 Saat</h4>
+                            <p class="text-gray-300 text-sm">YouTube + LinkedIn lansmanı<br>X platformu thread yayını</p>
+                        </div>
+                    </div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-gulan-red rounded-full border-4 border-black"></div>
+                    <div class="w-5/12"></div>
+                </div>
+
+                <div class="scroll-reveal flex items-center justify-between mb-12">
+                    <div class="w-5/12"></div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-gulan-red rounded-full border-4 border-black"></div>
+                    <div class="w-5/12 text-left">
+                        <div class="glass-card p-6 rounded-xl inline-block">
+                            <h4 class="font-bold text-lg mb-2">2. Gün</h4>
+                            <p class="text-gray-300 text-sm">Instagram Reels + Story<br>Web sitesi blog yayını</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scroll-reveal flex items-center justify-between mb-12">
+                    <div class="w-5/12 text-right">
+                        <div class="glass-card p-6 rounded-xl inline-block">
+                            <h4 class="font-bold text-lg mb-2">3-4. Gün</h4>
+                            <p class="text-gray-300 text-sm">Ek içerik varyasyonları<br>Carousel postlar</p>
+                        </div>
+                    </div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-gulan-red rounded-full border-4 border-black"></div>
+                    <div class="w-5/12"></div>
+                </div>
+
+                <div class="scroll-reveal flex items-center justify-between">
+                    <div class="w-5/12"></div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-gulan-red rounded-full border-4 border-black"></div>
+                    <div class="w-5/12 text-left">
+                        <div class="glass-card p-6 rounded-xl inline-block">
+                            <h4 class="font-bold text-lg mb-2">5-7. Gün</h4>
+                            <p class="text-gray-300 text-sm">Etkileşim yönetimi<br>Performans optimizasyonu</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expected Impact -->
+    <section class="py-24 bg-gulan-dark">
+        <div class="container mx-auto px-6">
+            <div class="scroll-reveal text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">
+                    Beklenen <span class="text-gulan-red">Etki</span>
+                </h2>
+                <p class="text-gray-300 text-lg">Niceliksel büyümeden öte, niteliksel dönüşüm</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                <div class="scroll-reveal glass-card p-8 rounded-2xl text-center hover-lift">
+                    <div class="w-16 h-16 bg-gulan-red/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-eye text-gulan-red text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Geniş Erişim</h3>
+                    <p class="text-gray-400 text-sm">Çoklu platformlarla daha fazla kişiye ulaşım</p>
+                </div>
+
+                <div class="scroll-reveal glass-card p-8 rounded-2xl text-center hover-lift" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 bg-blue-600/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-handshake text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Nitelikli Etkileşim</h3>
+                    <p class="text-gray-400 text-sm">Hedef kitle ile anlamlı iletişim</p>
+                </div>
+
+                <div class="scroll-reveal glass-card p-8 rounded-2xl text-center hover-lift" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 bg-green-600/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Güçlü Algı</h3>
+                    <p class="text-gray-400 text-sm">"Güvenilir uzman" konumunun pekişmesi</p>
+                </div>
+
+                <div class="scroll-reveal glass-card p-8 rounded-2xl text-center hover-lift" style="transition-delay: 300ms;">
+                    <div class="w-16 h-16 bg-purple-600/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-chart-pie text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Ölçülebilir Sonuç</h3>
+                    <p class="text-gray-400 text-sm">Veriye dayalı optimizasyon imkanı</p>
+                </div>
+            </div>
+
+            <div class="scroll-reveal mt-12 max-w-3xl mx-auto">
+                <div class="glass-card p-8 rounded-2xl border border-gulan-red/30">
+                    <h3 class="text-2xl font-bold mb-4 text-center">En Önemli Kazanım</h3>
+                    <p class="text-gray-300 text-center text-lg leading-relaxed">
+                        "Gülan Grup = İkinci el otomotivde güvenilir uzman" algısının dijital dünyada somutlaşması ve 
+                        Alp Gülan'ın medya için "ilk aranacak sektör otoritesi" konumuna güçlenerek ilerlemesi
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-gulan-red/20 to-purple-600/20"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="scroll-reveal max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    Birlikte <span class="gradient-text">Büyüyelim</span>
+                </h2>
+                <p class="text-xl text-gray-300 mb-8">
+                    Değerli içeriğinizi, doğru stratejiyle çok daha geniş kitlelere ulaştıralım
+                </p>
+                
+                <div class="grid md:grid-cols-3 gap-6 mb-12">
+                    <div class="glass-card p-6 rounded-xl">
+                        <div class="text-3xl font-bold text-gulan-red mb-2">1</div>
+                        <p class="text-gray-300">Hızlı Başlangıç<br><span class="text-sm text-gray-400">Mevcut içeriği optimize et</span></p>
+                    </div>
+                    <div class="glass-card p-6 rounded-xl">
+                        <div class="text-3xl font-bold text-gulan-red mb-2">2</div>
+                        <p class="text-gray-300">Tam Paket<br><span class="text-sm text-gray-400">Tüm platformlarda varlık</span></p>
+                    </div>
+                    <div class="glass-card p-6 rounded-xl">
+                        <div class="text-3xl font-bold text-gulan-red mb-2">3</div>
+                        <p class="text-gray-300">Sürdürülebilir<br><span class="text-sm text-gray-400">Sürekli içerik üretimi</span></p>
+                    </div>
+                </div>
+
+                <div class="glass-card inline-block px-12 py-6 rounded-2xl">
+                    <p class="text-lg mb-4">İlk adım için hazırsanız konuşalım</p>
+                    <div class="flex items-center justify-center gap-2 text-gulan-red font-semibold">
+                        <i class="fas fa-arrow-right"></i>
+                        <span>Strateji görüşmesi planlayalım</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-black border-t border-gray-800">
+        <div class="container mx-auto px-6">
+            
+            <!-- Extra Note Section -->
+            <div class="scroll-reveal max-w-3xl mx-auto mb-10">
+                <div class="glass-card p-6 rounded-2xl border-l-4 border-gulan-red/50">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-gulan-red/10 p-3 rounded-lg flex-shrink-0">
+                            <i class="fas fa-search text-gulan-red"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg mb-2">Küçük Bir Not</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                Bu stratejik yol haritasını hazırlarken, Gülan Grup'un mevcut dijital varlıklarını 
+                                (web sitesi, sosyal medya kanalları) da inceleme fırsatı buldum. 
+                                <br><br>
+                                Gözlemim; çok değerli bir marka mirasına sahip olduğunuz, ancak dijital dokunuşlarda 
+                                <strong class="text-white">hızlı aksiyonlarla iyileştirilebilecek</strong> bazı fırsat alanları bulunduğu yönünde. 
+                                Bu notum bir eleştiri değil; potansiyeli birlikte açığa çıkarma niyetimin samimi bir yansımasıdır.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attribution with Secret Click -->
+            <div class="text-center text-gray-500 text-sm space-y-2">
+                <p>Gülan Grup Dijital Dönüşüm Stratejisi</p>
+                <p class="text-gray-400">
+                    Bu <strong class="text-white">stratejik yol haritası</strong>, 
+                    <a href="https://www.kariyer.net/is-ilani/gulan-servis-ve-otomotiv-san-tic-a-s-sosyal-medya-uzmani-4393813" 
+                       target="_blank" 
+                       class="text-gulan-red hover:text-red-400 transition-colors underline decoration-gulan-red/30">
+                       Sosyal Medya Uzmanı pozisyon ilanı
+                    </a> 
+                    istinaden, 
+                    <span class="text-white font-medium">Erdinç</span> tarafından hazırlanmıştır.
+                </p>
+                <p class="secret-click text-gray-600 hover:text-gulan-red transition-colors cursor-default" id="secretTrigger">
+                    Hazırlama Tarihi: 2026
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Hidden Modal for Content Guide -->
+    <div class="modal-overlay" id="contentGuideModal">
+        <button class="modal-close" id="modalClose">
+            <i class="fas fa-times"></i>
+        </button>
+        
+        <div class="modal-content">
+            <!-- Modal Content Header -->
+            <div class="text-center mb-12">
+                <div class="inline-block mb-6 px-4 py-2 rounded-full glass-card text-gulan-red font-semibold text-sm tracking-wide">
+                    İÇERİK ÜRETİM REHBERİ
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">
+                    NTV Bakış Röportajı<br>
+                    <span class="gradient-text">İçerik Dağıtım Planı</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Tek röportajdan 15+ platforma özel içerik üretimi için detaylı üretim talimatları
+                </p>
+            </div>
+
+            <!-- Source Material -->
+            <div class="scroll-reveal max-w-4xl mx-auto mb-16 glass-card p-8 rounded-2xl border-l-4 border-gulan-red">
+                <div class="flex items-start gap-4 mb-6">
+                    <div class="bg-gulan-red/20 p-3 rounded-lg">
+                        <i class="fas fa-tv text-gulan-red text-2xl"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-semibold mb-2">NTV Bakış Programı</h3>
+                        <p class="text-gray-300 text-sm mb-3">İkinci El Otomotiv Çalıştayı Özel Röportajı</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="platform-badge platform-youtube">
+                                <i class="fab fa-youtube"></i> YouTube
+                            </span>
+                            <span class="text-gray-400 text-sm">Konuşmacı: Alp Gülan</span>
+                            <span class="text-gray-400 text-sm">•</span>
+                            <span class="text-gray-400 text-sm">Gülan Grup YK Başkanı</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Segments -->
+            <div class="space-y-12">
+                <!-- Segment 1 -->
+                <div class="scroll-reveal glass-card p-8 rounded-2xl content-card youtube">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-red-600/20 p-3 rounded-lg">
+                                <i class="fas fa-chart-bar text-red-600 text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">Segment 1: 2025 Rekoru</h3>
+                                <p class="text-gray-400 text-sm">Cumhuriyet tarihinin en büyük otomobil satış rekoru</p>
+                            </div>
+                        </div>
+                        <span class="timestamp-badge">00:00 - 00:30</span>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div class="glass-card p-4 rounded-xl bg-black/20">
+                            <h4 class="font-semibold mb-2 text-gray-300">Alp Bey'in Sözü:</h4>
+                            <p class="text-gray-400 text-sm italic">
+                                "Sizin de belirttiğiniz gibi 1.368.000 ile Cumhuriyet tarihinin en büyük rekorunu kırmış olduk..."
+                            </p>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl bg-black/20">
+                            <h4 class="font-semibold mb-2 text-gray-300">Ana Mesaj:</h4>
+                            <p class="text-gray-400 text-sm">
+                                Türkiye otomobil pazarı tarihi zirvede, finansman kısıtlamalarına rağmen talep güçlü
+                            </p>
+                        </div>
+                    </div>
+
+                    <h4 class="font-semibold mb-4 flex items-center gap-2">
+                        <i class="fas fa-share-alt text-gulan-red"></i>
+                        Platform Dağıtımı:
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="glass-card p-4 rounded-xl">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="fab fa-youtube text-red-600 text-xl"></i>
+                                <span class="font-semibold">YouTube</span>
+                                <span class="platform-badge platform-youtube">Ana Video</span>
+                            </div>
+                            <ul class="text-sm text-gray-300 space-y-2 ml-8">
+                                <li>• Tam röportajın açılış segmenti olarak kullan</li>
+                                <li>• Başlık: "2025'te 1.368.000 Araç Satıldı | Alp Gülan Analizi"</li>
+                                <li>• Thumbnail: Alp Bey + "TARİHİ REKOR" yazısı</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-xl">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="fab fa-linkedin text-blue-600 text-xl"></i>
+                                <span class="font-semibold">LinkedIn</span>
+                                <span class="platform-badge platform-linkedin">Post + Video</span>
+                            </div>
+                            <ul class="text-sm text-gray-300 space-y-2 ml-8">
+                                <li>• 60 saniyelik kesit (dikey format)</li>
+                                <li>• Post metni: "2025 otomotiv rekorunu nasıl yorumluyorum?"</li>
+                                <li>• Infografik: 1.368.000 rakamı görselleştirilmiş</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-xl">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="fab fa-twitter text-blue-400 text-xl"></i>
+                                <span class="font-semibold">X (Twitter)</span>
+                                <span class="platform-badge platform-twitter">Thread</span>
+                            </div>
+                            <ul class="text-sm text-gray-300 space-y-2 ml-8">
+                                <li>• Thread başlangıcı: "🧵 2025'te Türkiye'de 1.368.000 araç satıldı"</li>
+                                <li>• Görsel: Rakamı vurgulayan infografik</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Segment 2 -->
+                <div class="scroll-reveal glass-card p-8 rounded-2xl content-card instagram">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-pink-600/20 p-3 rounded-lg">
+                                <i class="fas fa-car text-pink-600 text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">Segment 2: İkinci El Pazarı</h3>
+                                <p class="text-gray-400 text-sm">7.6 milyon araç el değiştiriyor - Avrupa'da benzeri yok</p>
+                            </div>
+                        </div>
+                        <span class="timestamp-badge">00:30 - 01:00</span>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div class="glass-card p-4 rounded-xl bg-black/20">
+                            <h4 class="font-semibold mb-2 text-gray-300">Alp Bey'in Sözü:</h4>
+                            <p class="text-gray-400 text-sm italic">
+                                "Türkiye'de ikinci el dünyadaki en büyük 5 ikinci el pazarından bir tanesi... 7.6 milyon civarı araba el değiştiriyor..."
+                            </p>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl bg-black/20">
+                            <h4 class="font-semibold mb-2 text-gray-300">Ana Mesaj:</h4>
+                            <p class="text-gray-400 text-sm">
+                                İkinci el pazarı sıfır satışın 6-10 katı büyüklükte, Avrupa'da eşi benzeri yok
+                            </p>
+                        </div>
+                    </div>
+
+                    <h4 class="font-semibold mb-4 flex items-center gap-2">
+                        <i class="fas fa-share-alt text-gulan-red"></i>
+                        Platform Dağıtımı:
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="glass-card p-4 rounded-xl">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="fab fa-instagram text-pink-600 text-xl"></i>
+                                <span class="font-semibold">Instagram</span>
+                                <span class="platform-badge platform-instagram">Reels + Carousel</span>
+                            </div>
+                            <ul class="text-sm text-gray-300 space-y-2 ml-8">
+                                <li>• Reels: 45 saniye, alt yazılı, dinamik geçişler</li>
+                                <li>• Hook: "İkinci el pazarının büyüklüğünü biliyor muydunuz?"</li>
+                                <li>• Carousel: 5 slide - "İkinci El Pazarı Hakkında 5 Şaşırtıcı Bilgi"</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-xl">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="fab fa-linkedin text-blue-600 text-xl"></i>
+                                <span class="font-semibold">LinkedIn</span>
+                                <span class="platform-badge platform-linkedin">Infografik</span>
+                            </div>
+                            <ul class="text-sm text-gray-300 space-y-2 ml-8">
+                                <li>• Infografik: Türkiye vs Avrupa ikinci el pazar karşılaştırması</li>
+                                <li>• Post: "Neden Türkiye'de ikinci el pazarı bu kadar büyük?"</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-xl">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="fas fa-globe text-purple-600 text-xl"></i>
+                                <span class="font-semibold">Web Sitesi</span>
+                                <span class="platform-badge platform-web">Blog</span>
+                            </div>
+                            <ul class="text-sm text-gray-300 space-y-2 ml-8">
+                                <li>• Blog başlığı: "Türkiye İkinci El Otomotiv Pazarı 2025 Analizi"</li>
+                                <li>• İçerik: 800-1000 kelime, SEO optimize</li>
+                                <li>• CTA: "İkinci el araç danışmanlığı için iletişime geçin"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Segment 3 -->
+                <div class="scroll-reveal glass-card p-8 rounded-2xl content-card linkedin">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-blue-600/20 p-3 rounded-lg">
+                                <i class="fas fa-globe text-blue-600 text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">Segment 3: Çinli Markalar & Rekabet</h3>
+                                <p class="text-gray-400 text-sm">Rekabet kaliteyi yükseltir, Türk otomotivi dünyada ilk 5'te</p>
+                            </div>
+                        </div>
+                        <span class="timestamp-badge">01:00 - 02:00</span>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div class="glass-card p-4 rounded-xl bg-black/20">
+                            <h4 class="font-semibold mb-2 text-gray-300">Alp Bey'in Sözü:</h4>
+                            <p class="text-gray-400 text-sm italic">
+                                "Rekabet kaçınılmaz... Çinlilerin daha yıkıcı geliş bir sistemi var. Fakat pazarın derinleşebilmesi için... rekabet bizde bir anda kaliteyi yükselten bir olgu olarak ortaya çıkıyor..."
+                            </p>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl bg-black/20">
+                            <h4 class="font-semibold mb-2 text-gray-300">Ana Mesaj:</h4>
+                            <p class="text-gray-400 text-sm">
+                                Rekabet korkulacak değil, dönüşümün gardını alma heyecanı yaşanmalı
+                            </p>
+                        </div>
+                    </div>
+
+                    <h4 class="font-semibold mb-4 flex items-center gap-2">
+                        <i class="fas fa-share-alt text-gulan-red"></i>
+                        Platform Dağıtımı:
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="glass-card p-4 rounded-xl border border-blue-600/30">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="fab fa-linkedin text-blue-600 text-xl"></i>
+                                <span class="font-semibold">LinkedIn</span>
+                                <span class="platform-badge platform-linkedin">ÖNE ÇIKAN İÇERİK</span>
+                            </div>
+                            <ul class="text-sm text-gray-300 space-y-2 ml-8">
+                                <li>• 90 saniyelik dikey video (en önemli segment)</li>
+                                <li>• Post başlığı: "Çinli Markalar Geliyor - Korkmalı mıyız?"</li>
+                                <li>• Alp Bey imzalı 200 kelimelik analiz</li>
+                                <li>• CTA: "Sizce Çinli markalar kalıcı olur mu? Yorumlarda buluşalım"</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-xl">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="fab fa-twitter text-blue-400 text-xl"></i>
+                                <span class="font-semibold">X (Twitter)</span>
+                                <span class="platform-badge platform-twitter">Thread</span>
+                            </div>
+                            <ul class="text-sm text-gray-300 space-y-2 ml-8">
+                                <li>• Thread (5 tweet): "Çinli otomotiv markaları Türkiye'ye giriyor"</li>
+                                <li>• Otomotiv muhabirlerini etiketle</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-xl">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="fab fa-youtube text-red-600 text-xl"></i>
+                                <span class="font-semibold">YouTube</span>
+                                <span class="platform-badge platform-youtube">Shorts</span>
+                            </div>
+                            <ul class="text-sm text-gray-300 space-y-2 ml-8">
+                                <li>• 60 saniye Shorts formatı</li>
+                                <li>• Başlık: "Çinli Arabalar Türk Pazarını Ele Mi Geçirecek?"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Segment 4 -->
+                <div class="scroll-reveal glass-card p-8 rounded-2xl content-card web">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-purple-600/20 p-3 rounded-lg">
+                                <i class="fas fa-flag text-purple-600 text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">Segment 4: İhracat Başarısı</h3>
+                                <p class="text-gray-400 text-sm">40 milyar dolar otomobil ihracatı, geri çağrılmayan tek ülke</p>
+                            </div>
+                        </div>
+                        <span class="timestamp-badge">02:00 - 02:30</span>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div class="glass-card p-4 rounded-xl bg-black/20">
+                            <h4 class="font-semibold mb-2 text-gray-300">Alp Bey'in Sözü:</h4>
+                            <p class="text-gray-400 text-sm italic">
+                                "Seneler önce Avrupa'da bir toplantıya katılmıştım. O sene ülke olarak ürettiği hiçbir araba geri çağrılmayan tek ülkeydi Türkiye... bu sene 40 milyarı açtık otomobil ihracatında..."
+                            </p>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl bg-black/20">
+                            <h4 class="font-semibold mb-2 text-gray-300">Ana Mesaj:</h4>
+                            <p class="text-gray-400 text-sm">
+                                Türk otomotiv sektörü kalitede dünya standartlarında, ihracatta rekor
+                            </p>
+                        </div>
+                    </div>
+
+                    <h4 class="font-semibold mb-4 flex items-center gap-2">
+                        <i class="fas fa-share-alt text-gulan-red"></i>
+                        Platform Dağıtımı:
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="glass-card p-4 rounded-xl">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="fab fa-linkedin text-blue-600 text-xl"></i>
+                                <span class="font-semibold">LinkedIn</span>
+                                <span class="platform-badge platform-linkedin">Post</span>
+                            </div>
+                            <ul class="text-sm text-gray-300 space-y-2 ml-8">
+                                <li>• Görsel: "40 Milyar $ İhracat" infografik</li>
+                                <li>• Post: "Türkiye'nin gurur tablosu"</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-xl">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="fab fa-instagram text-pink-600 text-xl"></i>
+                                <span class="font-semibold">Instagram</span>
+                                <span class="platform-badge platform-instagram">Story Serisi</span>
+                            </div>
+                            <ul class="text-sm text-gray-300 space-y-2 ml-8">
+                                <li>• 4 slide Story: "Türk Otomotivinin Gurur Anları"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Segment 5 -->
+                <div class="scroll-reveal glass-card p-8 rounded-2xl content-card youtube">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-green-600/20 p-3 rounded-lg">
+                                <i class="fas fa-chart-line text-green-600 text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">Segment 5: 2026 Beklentileri</h3>
+                                <p class="text-gray-400 text-sm">Sektör aynı ivmeyi yakalayacak, ötelenmiş talep devam ediyor</p>
+                            </div>
+                        </div>
+                        <span class="timestamp-badge">02:30 - 03:00</span>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div class="glass-card p-4 rounded-xl bg-black/20">
+                            <h4 class="font-semibold mb-2 text-gray-300">Alp Bey'in Sözü:</h4>
+                            <p class="text-gray-400 text-sm italic">
+                                "2026'nın yine 2025 trendinde olmasını bekliyoruz... ötelenmiş talep 1.350.000'e yakındı. Bunun sadece bir 500-600.000'i henüz kapatılmış oldu..."
+                            </p>
+                        </div>
+                        <div class="glass-card p-4 rounded-xl bg-black/20">
+                            <h4 class="font-semibold mb-2 text-gray-300">Ana Mesaj:</h4>
+                            <p class="text-gray-400 text-sm">
+                                2026'da talep devam edecek, sektör büyüme trendini koruyacak
+                            </p>
+                        </div>
+                    </div>
+
+                    <h4 class="font-semibold mb-4 flex items-center gap-2">
+                        <i class="fas fa-share-alt text-gulan-red"></i>
+                        Platform Dağıtımı:
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="glass-card p-4 rounded-xl">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="fab fa-youtube text-red-600 text-xl"></i>
+                                <span class="font-semibold">YouTube</span>
+                                <span class="platform-badge platform-youtube">Video Sonu</span>
+                            </div>
+                            <ul class="text-sm text-gray-300 space-y-2 ml-8">
+                                <li>• Tam röportajın kapanış segmenti</li>
+                                <li>• End screen: "2026 Öngörüleri" vurgusu</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-4 rounded-xl">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="fab fa-linkedin text-blue-600 text-xl"></i>
+                                <span class="font-semibold">LinkedIn</span>
+                                <span class="platform-badge platform-linkedin">Makale</span>
+                            </div>
+                            <ul class="text-sm text-gray-300 space-y-2 ml-8">
+                                <li>• LinkedIn Article: "2026 Otomotiv Sektörü Öngörüleri"</li>
+                                <li>• 500 kelime, Alp Bey imzalı</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Production Timeline -->
+            <div class="scroll-reveal mt-16 glass-card p-8 rounded-2xl">
+                <h3 class="text-2xl font-bold mb-6 text-center">7 Günlük Üretim Takvimi</h3>
+                <div class="space-y-4">
+                    <div class="flex items-start gap-4 p-4 rounded-xl bg-black/20">
+                        <div class="bg-gulan-red text-white w-10 h-10 rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold mb-2">Gün 1 - Lansman (Salı)</h4>
+                            <p class="text-gray-400 text-sm">19:00 YouTube tam röportaj | 19:30 LinkedIn (Çinli Markalar) | 20:00 Twitter Thread</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-xl bg-black/20">
+                        <div class="bg-gulan-red text-white w-10 h-10 rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold mb-2">Gün 2 - Tüketici Odak (Çarşamba)</h4>
+                            <p class="text-gray-400 text-sm">12:00 Instagram Reels (İkinci El Pazarı) | 14:00 Web Sitesi Blog</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-xl bg-black/20">
+                        <div class="bg-gulan-red text-white w-10 h-10 rounded-full flex items-center justify-center font-bold flex-shrink-0">3-4</div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold mb-2">Gün 3-4 - Çeşitlendirme (Perşembe-Cuma)</h4>
+                            <p class="text-gray-400 text-sm">LinkedIn Infografik | Instagram Carousel | YouTube Shorts</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-xl bg-black/20">
+                        <div class="bg-gulan-red text-white w-10 h-10 rounded-full flex items-center justify-center font-bold flex-shrink-0">5-7</div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold mb-2">Gün 5-7 - Optimizasyon (Cmt-Pzt)</h4>
+                            <p class="text-gray-400 text-sm">Yorumlara yanıt | Performans analizi | 2. hafta planlaması</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Important Reminder -->
+            <div class="scroll-reveal mt-12 max-w-3xl mx-auto glass-card p-6 rounded-2xl border-l-4 border-gulan-red/50">
+                <div class="flex items-start gap-4">
+                    <div class="bg-gulan-red/10 p-3 rounded-lg flex-shrink-0">
+                        <i class="fas fa-lightbulb text-gulan-red"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-lg mb-2">Önemli Hatırlatma</h4>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            Bu rehberdeki tüm içerikler NTV Bakış röportajından üretilmelidir. 
+                            Alp Bey'in sözleri tırnak içinde ve doğru bağlamda kullanılmalıdır. 
+                            Finansal tavsiye içeren ifadelerde "yatırım tavsiyesi değildir" uyarısı eklenmelidir.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="text-center mt-12 text-gray-500 text-sm">
+                <p>Gülan Grup İçerik Üretim Rehberi | 2026</p>
+                <p class="text-gray-400 mt-2">
+                    Bu rehber, Sosyal Medya Uzmanı pozisyon ilanı istinaden, <span class="text-white font-medium">Erdinç</span> tarafından hazırlanmıştır.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Disable right-click
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+
+        // Disable text selection
+        document.addEventListener('selectstart', function(e) {
+            e.preventDefault();
+        });
+
+        // Disable keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'F12' || 
+                (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
+                (e.ctrlKey && e.key === 'u')) {
+                e.preventDefault();
+            }
+        });
+
+        // Modal Functionality
+        const secretTrigger = document.getElementById('secretTrigger');
+        const modal = document.getElementById('contentGuideModal');
+        const modalClose = document.getElementById('modalClose');
+
+        secretTrigger.addEventListener('click', function() {
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        modalClose.addEventListener('click', function() {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
